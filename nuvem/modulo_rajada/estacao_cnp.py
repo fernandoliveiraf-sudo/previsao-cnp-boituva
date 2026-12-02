@@ -74,10 +74,10 @@ sys.path.insert(0, str(AQUI.parent))
 import caminhos as C  # noqa: E402
 
 URL_PUB = "https://klimadata.com/pub/estacoes/boituva/{}"
-# a coleta de hora em hora, 24 h, roda tambem no GitHub Actions (repositorio da
-# pagina, branch estacao-cnp): independe deste computador estar ligado
-URL_GITHUB = ("https://raw.githubusercontent.com/fernandoliveiraf-sudo/previsao-cnp-boituva/"
-              "estacao-cnp/dados/{}")
+# A serie fica so neste computador (dados/, fora do git). Desde 01/12/2026 ela segue os termos do
+# Klimadata: citar "Dados: Klimadata" e nao republicar a serie; o repositorio publico da pagina guarda
+# so a leitura atual (agora.json). Buracos de quando o PC esteve desligado: pela API academica (chave
+# em KLIMADATA_KEY), quando ela for integrada.
 PASTA = C.DADOS / "estacao_cnp"
 PASTA_HIST = PASTA / "historico"
 ARQ_5MIN = PASTA / "cnp_5min.parquet"
@@ -186,65 +186,6 @@ def _acrescentar(arq: Path, novo: pd.DataFrame, chave: str) -> int:
     return len(tudo) - antes
 
 
-def _com_nuvem(velho: pd.DataFrame, nuvem: pd.DataFrame) -> tuple[pd.DataFrame, int, int]:
-    """Junta a coleta da nuvem a local. Instantes novos entram inteiros; nos que as duas tem, a nuvem
-    preenche o que o local deixou vazio e corrige o que difere mais que o arredondamento dela (3 casas).
-    Motivo: o PC coleta no minuto :00 e grava o ultimo instante ainda provisorio (termo e radiacao
-    mudam depois; as vezes o vento ainda nem veio); a nuvem coleta em :01/:16/:31/:46 e regrava o
-    instante a cada execucao. O year.json confirmou a nuvem em todos os casos de 02 a 19/11/2026.
-    Devolve (tabela, instantes novos, valores corrigidos)."""
-    v = velho.copy()
-    v["ts"] = pd.to_datetime(v.ts, utc=True).astype("datetime64[ns, UTC]")
-    n = nuvem.copy()
-    n["ts"] = pd.to_datetime(n.ts, utc=True).astype("datetime64[ns, UTC]")
-    v, n = v.set_index("ts"), n.drop_duplicates("ts", keep="last").set_index("ts")
-    for c in COLUNAS:
-        if c not in v:
-            v[c] = np.nan
-    cols = [c for c in COLUNAS if c in n]
-    comum = v.index.intersection(n.index)
-    corrigidos = 0
-    if len(comum):
-        a = v.loc[comum, cols].astype(float)
-        b = n.loc[comum, cols].astype(float)
-        troca = b.notna() & (a.isna() | (a - b).abs().gt(0.01))
-        corrigidos = int(troca.to_numpy().sum())
-        if corrigidos:
-            v.loc[comum, cols] = a.mask(troca, b)
-    novos = n.index.difference(v.index)
-    tudo = pd.concat([v, n.loc[novos, cols]]).sort_index().reset_index()
-    return tudo, len(novos), corrigidos
-
-
-def importar_github() -> dict:
-    """Traz o que o GitHub Actions coletou (inclusive com este computador
-    desligado) e junta aos arquivos locais. Falha silenciosa: e reforco."""
-    out = {"5min": 0, "5min_corrigidos": 0, "horario": 0}
-    agora = pd.Timestamp.now(tz="UTC")
-    for mes in pd.period_range("2026-10", agora.strftime("%Y-%m"), freq="M"):
-        try:
-            d = pd.read_csv(URL_GITHUB.format(f"cnp_5min_{mes}.csv"))
-        except Exception:  # noqa: BLE001
-            continue
-        d["ts"] = pd.to_datetime(d.ts, utc=True)
-        velho = pd.read_parquet(ARQ_5MIN) if ARQ_5MIN.exists() else pd.DataFrame(columns=["ts", *COLUNAS])
-        tudo, novos, corrigidos = _com_nuvem(velho, d)
-        if novos or corrigidos:
-            tudo.to_parquet(ARQ_5MIN, index=False)
-        out["5min"] += novos
-        out["5min_corrigidos"] += corrigidos
-    try:
-        h = pd.read_csv(URL_GITHUB.format("cnp_horario.csv"))
-        h["hora"], h["ts"] = pd.to_datetime(h.hora, utc=True), pd.to_datetime(h.ts, utc=True)
-        velho = pd.read_parquet(ARQ_HORA) if ARQ_HORA.exists() else pd.DataFrame(columns=["hora"])
-        novos = h[~h.hora.isin(pd.to_datetime(velho.hora, utc=True))]
-        if len(novos):
-            out["horario"] = _acrescentar(ARQ_HORA, pd.concat([novos, velho], ignore_index=True), "hora")
-    except Exception:  # noqa: BLE001
-        pass
-    return out
-
-
 def coletar() -> dict:
     """Acrescenta o que houver de novo; devolve quantas linhas novas por arquivo.
     Cada parte e independente: a falha de uma (site fora, serie trocada) nao
@@ -264,7 +205,6 @@ def coletar() -> dict:
             out["series_ausentes"] = d.attrs["ausentes"]
         return _acrescentar(ARQ_5MIN, d, "ts")
 
-    parte("github", importar_github)
     parte("5min", _5min)
     parte("horario", lambda: _acrescentar(ARQ_HORA, horario(), "hora"))
     def _diario():
