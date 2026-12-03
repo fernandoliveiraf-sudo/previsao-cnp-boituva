@@ -298,16 +298,19 @@ def tabela_ao_vivo() -> pd.DataFrame:
     """As ultimas horas para o "Agora": pela API academica (o mesmo dado do treino) quando ha
     chave em KLIMADATA_KEY; sem chave ou com a API fora, pela leitura publica (/pub, 10 min)."""
     import klimadata_api  # noqa: PLC0415
+    motivo = "sem chave"
     if klimadata_api.tem_chave():
         try:
             t = klimadata_api.recente("boituva", horas=3)
             if len(t.dropna(subset=["rajada_kmh"])):
                 t.attrs["fonte"] = "api"
                 return t
-        except Exception:  # noqa: BLE001 - cai para a leitura publica
-            pass
+            motivo = "API sem rajada nas ultimas 3 h"
+        except Exception as e:  # noqa: BLE001 - cai para a leitura publica
+            motivo = f"{type(e).__name__}: {e}"[:160]          # codigo do erro; a chave nunca entra na mensagem
     t = cinco_min()
     t.attrs["fonte"] = "pub"
+    t.attrs["motivo"] = motivo
     return t
 
 

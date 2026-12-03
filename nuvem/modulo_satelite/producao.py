@@ -466,6 +466,7 @@ def _prever_agora(agora, entradas, fontes: dict | None = None) -> dict:
                 est = {"base_estimada_m": f("cnp_lcl_m"), "sol_vs_ceu_limpo": f("cnp_kt"),
                        "rajada_max_30_kmh": f("cnp_raj_max_30"), "vento_med_30_kmh": f("cnp_vento_med_30"),
                        "chovendo_15": f("cnp_chovendo_15"), "fonte": getattr(tab, "attrs", {}).get("fonte"),
+                       "motivo_fonte": getattr(tab, "attrs", {}).get("motivo"),
                        "sem_estacao": _por_categoria(p_sem)}
         except Exception:  # noqa: BLE001 - sem a estacao, vale o modelo sem ela
             est = None
