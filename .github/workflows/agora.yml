@@ -48,6 +48,7 @@ jobs:
       - name: Agora
         env:
           REDEMET_KEY: ${{ secrets.REDEMET_KEY }}
+          KLIMADATA_KEY: ${{ secrets.KLIMADATA_KEY }}
         run: python codigo/nuvem/rodar_agora.py saida/agora.json
 
       - name: Guardar
