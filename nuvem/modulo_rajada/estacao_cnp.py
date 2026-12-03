@@ -284,6 +284,33 @@ def carregar_5min() -> pd.DataFrame:
     return tudo.drop_duplicates("ts", keep="last").sort_values("ts").reset_index(drop=True)[["ts", *COLUNAS]]
 
 
+def tabela_treino() -> pd.DataFrame:
+    """Historico para treinar: a API academica do Klimadata (5 min desde set/2025, baixada por
+    modulo_rajada/klimadata_api.py baixar) se existir; senao, a coleta propria."""
+    import klimadata_api  # noqa: PLC0415
+    arq = klimadata_api.arquivo("boituva")
+    if arq.exists():
+        return klimadata_api.para_convencao(pd.read_parquet(arq))
+    return carregar_5min()
+
+
+def tabela_ao_vivo() -> pd.DataFrame:
+    """As ultimas horas para o "Agora": pela API academica (o mesmo dado do treino) quando ha
+    chave em KLIMADATA_KEY; sem chave ou com a API fora, pela leitura publica (/pub, 10 min)."""
+    import klimadata_api  # noqa: PLC0415
+    if klimadata_api.tem_chave():
+        try:
+            t = klimadata_api.recente("boituva", horas=3)
+            if len(t.dropna(subset=["rajada_kmh"])):
+                t.attrs["fonte"] = "api"
+                return t
+        except Exception:  # noqa: BLE001 - cai para a leitura publica
+            pass
+    t = cinco_min()
+    t.attrs["fonte"] = "pub"
+    return t
+
+
 # ------------------------------------------------------------------ variaveis
 def _ceu_limpo(ts: pd.DatetimeIndex) -> np.ndarray:
     """Radiacao global de ceu limpo (Haurwitz), W/m2."""

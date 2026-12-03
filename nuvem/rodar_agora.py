@@ -4,9 +4,9 @@ rodar_agora.py - o Agora rodando no GitHub Actions, sem o notebook.
 Roda no repositorio do site, na pasta nuvem/, que o notebook mantem em dia
 (publicar/nuvem/sincronizar.py, chamado por publicar/atualizar_pagina.py):
 o mesmo codigo e os mesmos modelos de producao, mais as entradas da espinha
-gravadas na rodada das 6h. A unica troca: a estacao do CNP vem direto do
-day.json do Klimadata (5 min do dia, com temperatura e orvalho a cada 10 min),
-porque aqui nao ha o historico local - e o Agora so olha os ultimos 60 min.
+gravadas na rodada das 6h. A estacao do CNP vem ao vivo da API academica do
+Klimadata (chave no secret KLIMADATA_KEY) ou, sem ela, da leitura publica
+(/pub); o Agora so olha os ultimos 60 min, entao nao precisa de historico aqui.
 
 Disparado a cada 15 min, das 8h as 17h, por um agendador externo chamando a
 API do GitHub (o cron do proprio GitHub atrasa horas em repositorio pequeno:

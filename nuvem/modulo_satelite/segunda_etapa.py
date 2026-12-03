@@ -1,6 +1,11 @@
 """
 modulo_satelite/segunda_etapa.py - segunda etapa do quadro "Agora" com a
-estacao do proprio CNP (T41).
+estacao do proprio CNP.
+
+EM PRODUCAO DESDE 03/12/2026: SegundaEtapaVento (no fim do arquivo, T28), com
+rajada, vento, chuva, base de nuvem e sol, ajustada com o historico de 5 min da
+API academica do Klimadata. A SegundaEtapa abaixo (so termica, T41) fica para
+ler modelos antigos.
 
 Uma logistica por limiar do CORN (D, C, B, AI/A) com o logit do modelo do
 "Agora" como offset: aprende so QUANTO a estacao corrige a chance, com poucos
@@ -72,3 +77,68 @@ class SegundaEtapa:
             w, mu, dp = self.par[k]
             out[:, k - 1] = expit(logit(cond[:, k - 1]) + w[0] + ((X - mu) / dp) @ w[1:])
         return de_condicionais(out)
+
+
+# ------------------------------------------------------------------ com vento, rajada e chuva (T28)
+# Validada no T28 (03/12/2026) com o historico de 5 min da API academica do Klimadata
+# (14 meses, 240 dias): sobre a parte termica acima, +0,074 [+0,047; +0,102] de skill deixando
+# um mes de fora e +0,067 [+0,034; +0,101] so com meses anteriores; vies de A/AI -0,033 -> +0,006.
+KT = 1.852
+LIM_VENTO_KT = {1: 22, 2: 18, 3: 14, 4: 12}      # limiar k do CORN -> limite da categoria (D, C, B, A/AI)
+LIM_RAJADA_KT = 18
+COLS_VENTO = ["cnp_raj_max_30", "cnp_vento_med_30", "cnp_tend_raj", "cnp_chovendo_15", "cnp_lcl_m", "cnp_kt"]
+VARS_VENTO = ["rajada_kt", "excesso_rajada", "excesso_vento", "tendencia", "chovendo", "base_nuvem_m", "kt"]
+SINAIS_VENTO = [-1, -1, -1, 0, -1, +1, +1]       # rajada, vento e chuva nunca abrem; nuvem alta e sol nunca fecham
+
+
+def matriz_vento(V: pd.DataFrame, k: int) -> np.ndarray:
+    raj = V.cnp_raj_max_30.to_numpy(float) / KT
+    vento = V.cnp_vento_med_30.to_numpy(float) / KT
+    return np.column_stack([
+        raj, np.maximum(0, raj - LIM_RAJADA_KT), np.maximum(0, vento - LIM_VENTO_KT[k]),
+        V.cnp_tend_raj.to_numpy(float) / KT, V.cnp_chovendo_15.to_numpy(float),
+        np.clip(V.cnp_lcl_m.to_numpy(float), 0, 3000), V.cnp_kt.to_numpy(float)])
+
+
+class SegundaEtapaVento:
+    """Igual a SegundaEtapa, com as 7 variaveis do T28 (a matriz depende do limiar: o excesso do
+    vento e medido contra o limite da categoria). cols: as colunas de estacao_cnp.variaveis usadas."""
+
+    cols = COLS_VENTO
+
+    def ajustar(self, V: pd.DataFrame, p: np.ndarray, y: np.ndarray):
+        self.par = {}
+        self.n = len(V)
+        cond = condicionais(p)
+        for k in range(1, 5):
+            sel = y >= k - 1
+            X = matriz_vento(V[sel], k)
+            med = pd.DataFrame(X).median().fillna(0).to_numpy()
+            X = np.where(np.isnan(X), med, X)
+            mu, dp = X.mean(0), X.std(0)
+            dp = np.where(dp < 1e-9, 1, dp)
+            Z, off, alvo = (X - mu) / dp, logit(cond[sel, k - 1]), (y[sel] >= k).astype(float)
+
+            def f(w):
+                z = off + w[0] + Z @ w[1:]
+                s = expit(z) - alvo
+                return (np.logaddexp(0, z) - alvo * z).sum() + L2 * (w[1:] ** 2).sum(), \
+                    np.concatenate([[s.sum()], Z.T @ s + 2 * L2 * w[1:]])
+            lim = [(None, None)] + [(0, None) if s > 0 else (None, 0) if s < 0 else (None, None) for s in SINAIS_VENTO]
+            w = minimize(f, np.zeros(Z.shape[1] + 1), jac=True, method="L-BFGS-B", bounds=lim).x
+            self.par[k] = (w, med, mu, dp)
+        return self
+
+    def prever(self, V: pd.DataFrame, p: np.ndarray) -> np.ndarray:
+        cond = condicionais(p)
+        out = np.empty_like(cond)
+        for k in range(1, 5):
+            w, med, mu, dp = self.par[k]
+            X = matriz_vento(V, k)
+            X = np.where(np.isnan(X), med, X)
+            out[:, k - 1] = expit(logit(cond[:, k - 1]) + w[0] + ((X - mu) / dp) @ w[1:])
+        return de_condicionais(out)
+
+    def coeficientes(self) -> pd.DataFrame:
+        nomes = {1: "D", 2: "C", 3: "B", 4: "A/AI"}
+        return pd.DataFrame({nomes[k]: self.par[k][0][1:] for k in range(1, 5)}, index=VARS_VENTO)

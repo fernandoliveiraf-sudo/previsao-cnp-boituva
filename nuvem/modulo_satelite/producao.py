@@ -16,11 +16,15 @@ T39: a norma do CNP (regras do RTAG no podcast) aplicada ao METAR de Sorocaba
 entra nos modelos com METAR (modulo_satelite/regra_rta.py): +0,009 de skill
 na CV (IC +0,002 a +0,016).
 
-T41: por cima do modelo com METAR, a SEGUNDA ETAPA da estacao do proprio CNP
-(base de nuvem estimada e sol medido, a cada 10 min desde jan/2026;
-modulo_satelite/segunda_etapa.py): +0,01 a +0,02 de skill na CV ajustando so com
-o passado (T53; o +0,060 do T41 usava meses posteriores no ajuste).
-Sem leitura da estacao nos ultimos 25 min, vale o modelo sem ela.
+T41/T28: por cima do modelo com METAR, a SEGUNDA ETAPA da estacao do proprio
+CNP (modulo_satelite/segunda_etapa.py). Desde 03/12/2026 (T28), com rajada
+maxima e vento medio de 30 min, tendencia da rajada, chuva dos ultimos 15 min,
+base de nuvem estimada e sol medido, ajustada com o historico de 5 min da API
+academica do Klimadata (set/2025 em diante) sobre previsoes do modelo feitas
+fora da amostra (retreino mes a mes): +0,074 [+0,047; +0,102] de skill sobre a
+versao so termica anterior (+0,067 so com meses anteriores). Ao vivo, a
+estacao vem da API academica (chave em KLIMADATA_KEY) ou, sem ela, da leitura
+publica (/pub). Sem rajada medida nos ultimos 20 min, vale o modelo sem ela.
 
 TRAVA DE CHUVA (decisao do usuario em 07/11/2026, depois do T61/T62): com
 chuva confirmada em cima do CNP, o Agora publicado e "fechada", 0% em todas
@@ -46,6 +50,7 @@ precisariam de uma imagem que ainda nao foi feita.
 
 Uso:
     python modulo_satelite/producao.py treinar       # gera modelo_satelite.pkl
+    python modulo_satelite/producao.py segunda_etapa # so reajusta a 2a etapa da estacao (T28)
     python modulo_satelite/producao.py agora         # o bloco da pagina, ao vivo
 """
 from __future__ import annotations
@@ -172,19 +177,52 @@ def treinar():
         print(f"  {nome:9s} {len(cols)} entradas | skill no teste set-out/2026 {sk:.3f}", flush=True)
         if nome != "espinha":            # a espinha so serve de referencia aqui
             pacote[nome] = {"modelos": mods, "calibradores": cals, "features": cols}
-    # segunda etapa da estacao do CNP (T41): treinada nas linhas de 2026 com estacao,
-    # sobre o modelo com METAR (o que vai para a pagina)
-    V = estacao_cnp.variaveis(df.ts_utc, estacao_cnp.carregar_5min())[segunda_etapa.COLS]
-    ok = (df.ts >= "2026-01-01").to_numpy() & V.notna().all(axis=1).to_numpy()
-    mod = pacote["goes_msg_metar"]
-    base_p = T.prever(mod["modelos"], mod["calibradores"], df[ok].reset_index(drop=True), mod["features"])
-    se = segunda_etapa.SegundaEtapa().ajustar(V[ok].reset_index(drop=True), base_p, df.alvo.to_numpy()[ok])
-    pacote["estacao_cnp"] = se
-    print(f"  segunda etapa da estacao do CNP: {ok.sum()} linhas de 2026 "
-          f"({df.ts[ok].min():%d/%m/%Y} a {df.ts[ok].max():%d/%m/%Y})")
+    ajustar_segunda_etapa(pacote, df)
     with open(MODELO, "wb") as fh:
         pickle.dump(pacote, fh)
     print(f"salvo: {MODELO}")
+
+
+SEMENTES_2A = 3
+MIN_LINHAS_MES_2A = 100
+MESES_CAL_2A = 3
+
+
+def ajustar_segunda_etapa(pacote: dict, df: pd.DataFrame | None = None) -> dict:
+    """Segunda etapa da estacao do CNP com vento, rajada e chuva (T28): ajustada sobre previsoes
+    do modelo com METAR feitas FORA da amostra (para cada mes, treino ate 3 meses antes e
+    calibracao nos 3 meses seguintes, media de 3 sementes), como no teste. Nao mexe nos
+    modelos de base do pacote."""
+    df = montar_treino() if df is None else df
+    df = df.copy()
+    df["ts_utc"] = pd.to_datetime(df.ts_utc, utc=True)
+    V = estacao_cnp.variaveis(df.ts_utc, estacao_cnp.tabela_treino())[segunda_etapa.COLS_VENTO]
+    tem = V.cnp_raj_max_30.notna().to_numpy()
+    mes = df.ts.dt.tz_localize(None).dt.to_period("M")
+    cont = pd.Series(tem).groupby(mes.to_numpy()).sum()
+    meses = [m for m, n in cont.items() if n >= MIN_LINHAS_MES_2A]
+    cols = pacote["goes_msg_metar"]["features"]
+    p = np.full((len(df), 5), np.nan)
+    for m in meses:
+        ini = m.to_timestamp().tz_localize(df.ts.dt.tz)
+        cal = ini - pd.DateOffset(months=MESES_CAL_2A)
+        tr = df[df.ts < cal].reset_index(drop=True)
+        va = df[(df.ts >= cal) & (df.ts < ini)].reset_index(drop=True)
+        te_m = ((df.ts >= ini) & (df.ts < ini + pd.DateOffset(months=1))).to_numpy() & tem
+        te = df[te_m].reset_index(drop=True)
+        p[te_m] = np.mean([T.prever(*T.treinar_gbm_calibrado(tr, va, cols, s), te, cols)
+                           for s in C.SEMENTES[:SEMENTES_2A]], axis=0)
+        print(f"  2a etapa: {m} {te_m.sum()} intervalos com estacao", flush=True)
+    ok = np.isfinite(p[:, 0])
+    se = segunda_etapa.SegundaEtapaVento().ajustar(V[ok].reset_index(drop=True), p[ok], df.alvo.to_numpy()[ok])
+    pacote["estacao_cnp"] = se
+    pacote["estacao_cnp_info"] = {"versao": "T28", "linhas": int(ok.sum()), "dias": int(df.ts[ok].dt.date.nunique()),
+                                  "de": f"{df.ts[ok].min():%Y-%m-%d}", "ate": f"{df.ts[ok].max():%Y-%m-%d}",
+                                  "ajustada_em": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    print(f"  segunda etapa da estacao do CNP (T28): {ok.sum()} linhas, {pacote['estacao_cnp_info']['dias']} dias "
+          f"({df.ts[ok].min():%d/%m/%Y} a {df.ts[ok].max():%d/%m/%Y})")
+    print(se.coeficientes().round(3).to_string())
+    return pacote
 
 
 # ------------------------------------------------------------------ ao vivo
@@ -299,7 +337,7 @@ def chuva_no_cnp(agora: pd.Timestamp, fontes: dict | None = None) -> dict:
     fontes concordando). Nunca levanta excecao: fonte com falha fica None."""
     out = {"estacao_mmh": None, "radar": None, "metar_sdco": None}
     try:
-        tab = _fonte(fontes, "estacao", estacao_cnp.carregar_5min)
+        tab = _fonte(fontes, "estacao", estacao_cnp.tabela_ao_vivo)
         t = tab[(tab.ts > agora - pd.Timedelta(minutes=CHUVA_JANELA_MIN)) & (tab.ts <= agora)].chuva_mmh.dropna()
         out["estacao_mmh"] = float(t.max()) if len(t) else None
     except Exception:  # noqa: BLE001
@@ -415,11 +453,19 @@ def _prever_agora(agora, entradas, fontes: dict | None = None) -> dict:
     est = None
     if nome == "goes_msg_metar" and "estacao_cnp" in pac:
         try:
-            v = estacao_cnp.variaveis(pd.Series([ts]), _fonte(fontes, "estacao", estacao_cnp.carregar_5min))[segunda_etapa.COLS]
-            if v.notna().all(axis=1).iloc[0]:
+            se = pac["estacao_cnp"]
+            cols = getattr(se, "cols", segunda_etapa.COLS)
+            tab = _fonte(fontes, "estacao", estacao_cnp.tabela_ao_vivo)
+            v = estacao_cnp.variaveis(pd.Series([ts]), tab)[cols]
+            # versao T28: basta a rajada recente (o resto sem leitura vira a mediana do treino, como no ajuste)
+            obrig = ["cnp_raj_max_30"] if "cnp_raj_max_30" in cols else cols
+            if v[obrig].notna().all(axis=1).iloc[0]:
                 p_sem = p
-                p = pac["estacao_cnp"].prever(v, p[None, :])[0]
-                est = {"base_estimada_m": float(v.cnp_lcl_m.iloc[0]), "sol_vs_ceu_limpo": float(v.cnp_kt.iloc[0]),
+                p = se.prever(v, p[None, :])[0]
+                f = lambda c: None if c not in v or pd.isna(v[c].iloc[0]) else round(float(v[c].iloc[0]), 2)  # noqa: E731
+                est = {"base_estimada_m": f("cnp_lcl_m"), "sol_vs_ceu_limpo": f("cnp_kt"),
+                       "rajada_max_30_kmh": f("cnp_raj_max_30"), "vento_med_30_kmh": f("cnp_vento_med_30"),
+                       "chovendo_15": f("cnp_chovendo_15"), "fonte": getattr(tab, "attrs", {}).get("fonte"),
                        "sem_estacao": _por_categoria(p_sem)}
         except Exception:  # noqa: BLE001 - sem a estacao, vale o modelo sem ela
             est = None
@@ -464,5 +510,12 @@ def _resumo_metar(bruto: pd.DataFrame, mt: pd.DataFrame) -> dict:
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "treinar":
         treinar()
+    elif len(sys.argv) > 1 and sys.argv[1] == "segunda_etapa":
+        with open(MODELO, "rb") as fh:
+            pac = pickle.load(fh)
+        ajustar_segunda_etapa(pac)
+        with open(MODELO, "wb") as fh:
+            pickle.dump(pac, fh)
+        print(f"salvo: {MODELO}")
     else:
         print(json.dumps(prever_agora(), ensure_ascii=False, indent=2, default=str))
