@@ -307,7 +307,9 @@ def tabela_ao_vivo() -> pd.DataFrame:
                 return t
             motivo = "API sem rajada nas ultimas 3 h"
         except Exception as e:  # noqa: BLE001 - cai para a leitura publica
-            motivo = f"{type(e).__name__}: {e}"[:160]          # codigo do erro; a chave nunca entra na mensagem
+            # so o tipo do erro e a mensagem SEM a chave: o requests poe o cabecalho Authorization
+            # na mensagem do InvalidHeader (vazou assim em 03/12/2026)
+            motivo = klimadata_api.sem_chave(f"{type(e).__name__}: {e}")[:160]
     t = cinco_min()
     t.attrs["fonte"] = "pub"
     t.attrs["motivo"] = motivo

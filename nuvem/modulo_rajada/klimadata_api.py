@@ -53,9 +53,18 @@ def chave() -> str:
                 k = winreg.QueryValueEx(reg, "KLIMADATA_KEY")[0]
         except OSError:
             k = None
+    k = (k or "").strip()             # o secret do GitHub veio com espaco/quebra de linha (03/12/2026)
     if not k:
         raise RuntimeError("defina KLIMADATA_KEY com a chave da API do Klimadata")
     return k
+
+
+def sem_chave(texto: str) -> str:
+    """Tira de uma mensagem qualquer pedaco de chave (kd_...) ou de cabecalho Authorization.
+    Em 03/12/2026 uma mensagem de erro do requests (InvalidHeader) trazia o cabecalho inteiro."""
+    import re  # noqa: PLC0415
+    texto = re.sub(r"Bearer\s+\S*", "Bearer ***", str(texto))
+    return re.sub(r"kd_[A-Za-z0-9_\-]*", "kd_***", texto)
 
 
 _sessao: requests.Session | None = None
