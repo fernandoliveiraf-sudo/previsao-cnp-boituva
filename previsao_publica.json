@@ -4439,13 +4439,13 @@
     "estacao_nome": "Sorocaba",
     "km_cnp": 17.9,
     "modelo": "satelite_metar",
-    "base_utc": "2026-12-07 09:00:00+00:00",
-    "metar_ultimo_utc": "2026-12-07 09:00:00+00:00",
+    "base_utc": "2026-12-07 10:00:00+00:00",
+    "metar_ultimo_utc": "2026-12-07 10:00:00+00:00",
     "previsoes": [
       {
         "h": 1,
-        "ts_alvo_utc": "2026-12-07 10:00:00+00:00",
-        "rajada_kmh": 17.2,
+        "ts_alvo_utc": "2026-12-07 11:00:00+00:00",
+        "rajada_kmh": 18.1,
         "faixa": {
           "acima_de": [],
           "dentro_de": [
@@ -4485,8 +4485,8 @@
       },
       {
         "h": 2,
-        "ts_alvo_utc": "2026-12-07 11:00:00+00:00",
-        "rajada_kmh": 24.9,
+        "ts_alvo_utc": "2026-12-07 12:00:00+00:00",
+        "rajada_kmh": 25.3,
         "faixa": {
           "acima_de": [
             "IA/A (rodovia)"
@@ -4519,7 +4519,7 @@
           {
             "limite_kmh": 35,
             "categorias": "D",
-            "alerta": false,
+            "alerta": true,
             "precisao": 0.29328621908127206,
             "sensibilidade": 0.6887966804979253
           }
@@ -4527,8 +4527,8 @@
       },
       {
         "h": 3,
-        "ts_alvo_utc": "2026-12-07 12:00:00+00:00",
-        "rajada_kmh": 34.9,
+        "ts_alvo_utc": "2026-12-07 13:00:00+00:00",
+        "rajada_kmh": 32.6,
         "faixa": {
           "acima_de": [
             "IA/A (rodovia)",
@@ -4573,24 +4573,24 @@
   },
   "satelite": {
     "status": "fora_do_horario",
-    "ts_utc": "2026-12-07T09:00:00+00:00",
-    "fim_utc": "2026-12-07T09:15:00+00:00",
-    "gerado_utc": "2026-12-07T09:03:48+00:00"
+    "ts_utc": "2026-12-07T10:00:00+00:00",
+    "fim_utc": "2026-12-07T10:15:00+00:00",
+    "gerado_utc": "2026-12-07T10:00:18+00:00"
   },
   "estacao": {
     "status": "ok",
-    "ts_utc": "2026-12-07T09:00:23+00:00",
+    "ts_utc": "2026-12-07T10:00:23+00:00",
     "fonte": "estacao automatica do CNP. Dados: Klimadata",
-    "vento_kmh": 15.1,
-    "rajada_kmh": 23.8,
-    "direcao_graus": 313.0,
-    "direcao_txt": "NO",
-    "temp_c": 20.2,
-    "orvalho_c": 19.4,
-    "umidade": 95.0,
+    "vento_kmh": 19.8,
+    "rajada_kmh": 27.7,
+    "direcao_graus": 47.0,
+    "direcao_txt": "NE",
+    "temp_c": 19.9,
+    "orvalho_c": 18.7,
+    "umidade": 93.0,
     "chuva_mmh": 0.0,
-    "base_estimada_m": 100,
-    "rajada_max_30_kmh": 51.5,
+    "base_estimada_m": 150,
+    "rajada_max_30_kmh": 27.7,
     "choveu_30min": false
   }
 }
