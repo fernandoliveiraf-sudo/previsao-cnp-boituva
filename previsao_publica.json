@@ -4439,13 +4439,13 @@
     "estacao_nome": "Sorocaba",
     "km_cnp": 17.9,
     "modelo": "satelite_metar",
-    "base_utc": "2026-12-12 08:00:00+00:00",
-    "metar_ultimo_utc": "2026-12-12 08:00:00+00:00",
+    "base_utc": "2026-12-12 09:00:00+00:00",
+    "metar_ultimo_utc": "2026-12-12 09:00:00+00:00",
     "previsoes": [
       {
         "h": 1,
-        "ts_alvo_utc": "2026-12-12 09:00:00+00:00",
-        "rajada_kmh": 7.3,
+        "ts_alvo_utc": "2026-12-12 10:00:00+00:00",
+        "rajada_kmh": 7.4,
         "faixa": {
           "acima_de": [],
           "dentro_de": [
@@ -4485,8 +4485,8 @@
       },
       {
         "h": 2,
-        "ts_alvo_utc": "2026-12-12 10:00:00+00:00",
-        "rajada_kmh": 10.7,
+        "ts_alvo_utc": "2026-12-12 11:00:00+00:00",
+        "rajada_kmh": 6.8,
         "faixa": {
           "acima_de": [],
           "dentro_de": [
@@ -4526,8 +4526,8 @@
       },
       {
         "h": 3,
-        "ts_alvo_utc": "2026-12-12 11:00:00+00:00",
-        "rajada_kmh": 8.3,
+        "ts_alvo_utc": "2026-12-12 12:00:00+00:00",
+        "rajada_kmh": 11.3,
         "faixa": {
           "acima_de": [],
           "dentro_de": [
@@ -4571,20 +4571,20 @@
   },
   "satelite": {
     "status": "fora_do_horario",
-    "ts_utc": "2026-12-12T08:15:00+00:00",
-    "fim_utc": "2026-12-12T08:30:00+00:00",
-    "gerado_utc": "2026-12-12T08:22:50+00:00"
+    "ts_utc": "2026-12-12T09:00:00+00:00",
+    "fim_utc": "2026-12-12T09:15:00+00:00",
+    "gerado_utc": "2026-12-12T09:00:38+00:00"
   },
   "estacao": {
     "status": "ok",
-    "ts_utc": "2026-12-12T08:20:25+00:00",
+    "ts_utc": "2026-12-12T09:00:25+00:00",
     "fonte": "estacao automatica do CNP. Dados: Klimadata",
-    "vento_kmh": 0.7,
-    "rajada_kmh": 1.8,
-    "direcao_graus": 249.0,
-    "direcao_txt": "OSO",
-    "temp_c": 20.5,
-    "orvalho_c": 20.0,
+    "vento_kmh": 0.0,
+    "rajada_kmh": 0.0,
+    "direcao_graus": null,
+    "direcao_txt": null,
+    "temp_c": 20.6,
+    "orvalho_c": 20.1,
     "umidade": 97.0,
     "chuva_mmh": 0.0,
     "base_estimada_m": 60,
