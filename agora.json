@@ -1,8 +1,7 @@
 {
- "status": "indisponivel",
- "motivo": "sem as entradas da espinha para esta hora",
- "ts_utc": "2026-12-11T20:45:00+00:00",
- "fim_utc": "2026-12-11T21:00:00+00:00",
- "gerado_utc": "2026-12-11T20:46:35+00:00",
+ "status": "fora_do_horario",
+ "ts_utc": "2026-12-12T04:00:00+00:00",
+ "fim_utc": "2026-12-12T04:15:00+00:00",
+ "gerado_utc": "2026-12-12T04:04:47+00:00",
  "origem": "nuvem"
 }
