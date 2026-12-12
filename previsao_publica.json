@@ -4439,13 +4439,13 @@
     "estacao_nome": "Sorocaba",
     "km_cnp": 17.9,
     "modelo": "satelite_metar",
-    "base_utc": "2026-12-12 19:00:00+00:00",
-    "metar_ultimo_utc": "2026-12-12 19:00:00+00:00",
+    "base_utc": "2026-12-12 20:00:00+00:00",
+    "metar_ultimo_utc": "2026-12-12 20:00:00+00:00",
     "previsoes": [
       {
         "h": 1,
-        "ts_alvo_utc": "2026-12-12 20:00:00+00:00",
-        "rajada_kmh": 21.0,
+        "ts_alvo_utc": "2026-12-12 21:00:00+00:00",
+        "rajada_kmh": 19.9,
         "faixa": {
           "acima_de": [],
           "dentro_de": [
@@ -4463,7 +4463,7 @@
           {
             "limite_kmh": 26,
             "categorias": "IA/A (matos) e B (rodovia)",
-            "alerta": true,
+            "alerta": false,
             "precisao": 0.5606060606060606,
             "sensibilidade": 0.8254593175853019
           },
@@ -4485,19 +4485,20 @@
       },
       {
         "h": 2,
-        "ts_alvo_utc": "2026-12-12 21:00:00+00:00",
-        "rajada_kmh": 21.3,
+        "ts_alvo_utc": "2026-12-12 22:00:00+00:00",
+        "rajada_kmh": 23.7,
         "faixa": {
-          "acima_de": [],
+          "acima_de": [
+            "IA/A (rodovia)"
+          ],
           "dentro_de": [
-            "IA/A (rodovia)",
             "IA/A (matos)",
             "B (rodovia)",
             "B (matos)",
             "C",
             "D"
           ],
-          "texto": "abaixo do limite de todas as categorias"
+          "texto": "acima do limite de IA/A (rodovia)"
         },
         "mae_kmh": 4.927187310374151,
         "alertas": [
@@ -4511,7 +4512,7 @@
           {
             "limite_kmh": 31,
             "categorias": "C",
-            "alerta": false,
+            "alerta": true,
             "precisao": 0.374578177727784,
             "sensibilidade": 0.7966507177033493
           },
@@ -4526,20 +4527,19 @@
       },
       {
         "h": 3,
-        "ts_alvo_utc": "2026-12-12 22:00:00+00:00",
-        "rajada_kmh": 25.3,
+        "ts_alvo_utc": "2026-12-12 23:00:00+00:00",
+        "rajada_kmh": 19.8,
         "faixa": {
-          "acima_de": [
-            "IA/A (rodovia)"
-          ],
+          "acima_de": [],
           "dentro_de": [
+            "IA/A (rodovia)",
             "IA/A (matos)",
             "B (rodovia)",
             "B (matos)",
             "C",
             "D"
           ],
-          "texto": "acima do limite de IA/A (rodovia)"
+          "texto": "abaixo do limite de todas as categorias"
         },
         "mae_kmh": 4.920294098944679,
         "alertas": [
@@ -4553,7 +4553,7 @@
           {
             "limite_kmh": 31,
             "categorias": "C",
-            "alerta": true,
+            "alerta": false,
             "precisao": 0.3955773955773956,
             "sensibilidade": 0.7703349282296651
           },
@@ -4572,101 +4572,101 @@
   },
   "satelite": {
     "status": "ok",
-    "ts_utc": "2026-12-12T19:00:00+00:00",
-    "fim_utc": "2026-12-12T19:15:00+00:00",
-    "gerado_utc": "2026-12-12T19:00:55+00:00",
+    "ts_utc": "2026-12-12T20:00:00+00:00",
+    "fim_utc": "2026-12-12T20:15:00+00:00",
+    "gerado_utc": "2026-12-12T20:00:22+00:00",
     "modelo": "goes_msg_metar",
     "prob_niveis": [
-      0.1955138567285768,
-      0.013250175704244471,
-      0.6289373178043246,
-      0.13921830536067933,
-      0.02308034440217478
+      0.43712448403744486,
+      0.04917193413046254,
+      0.4712074802346314,
+      0.03641419623567123,
+      0.00608190536178995
     ],
     "nivel_mais_provavel": 2,
     "prob_por_categoria": {
-      "D": 0.8044861432714232,
-      "C": 0.7912359675671787,
-      "B": 0.1622986497628541,
-      "A": 0.02308034440217478,
-      "AI": 0.02308034440217478
+      "D": 0.5628755159625551,
+      "C": 0.5137035818320926,
+      "B": 0.04249610159746118,
+      "A": 0.00608190536178995,
+      "AI": 0.00608190536178995
     },
     "sem_satelite": {
-      "D": 0.7022242374402696,
-      "C": 0.6972637946743567,
-      "B": 0.5406613853239537,
-      "A": 0.32773466332537626,
-      "AI": 0.32773466332537626
+      "D": 0.6261233688875156,
+      "C": 0.6207682031133248,
+      "B": 0.48196157422790326,
+      "A": 0.33919883805623313,
+      "AI": 0.33919883805623313
     },
     "goes": {
       "satelite": "G19",
-      "fim_varredura_utc": "2026-12-12T18:49:51+00:00",
+      "fim_varredura_utc": "2026-12-12T19:49:51+00:00",
       "idade_min": 10.15,
-      "frac_nuvem_10km": 1.0,
-      "frac_baixa_10km": 0.0
+      "frac_nuvem_10km": 0.2222222222222222,
+      "frac_baixa_10km": 0.2222222222222222
     },
     "msg": {
-      "carimbo_utc": "2026-12-12T17:00:00+00:00"
+      "carimbo_utc": "2026-12-12T18:00:00+00:00"
     },
     "metar": {
       "estacao": "SDCO",
-      "hora_utc": "2026-12-12T18:00:00+00:00",
-      "texto": "SDCO 121800Z 24008KT 210V280 9999 FEW030 BKN070 28/20 Q1015",
+      "hora_utc": "2026-12-12T19:00:00+00:00",
+      "texto": "SDCO 121900Z VRB06KT 9999 FEW033 29/19 Q1014",
       "chovendo": false,
       "trovoada": false,
-      "teto_ft": 7000.0
+      "teto_ft": 20000.0
     },
     "estacao_cnp": {
-      "base_estimada_m": 900.0,
-      "sol_vs_ceu_limpo": 0.55,
-      "rajada_max_30_kmh": 34.92,
-      "vento_med_30_kmh": 22.32,
+      "base_estimada_m": 1125.0,
+      "sol_vs_ceu_limpo": 0.64,
+      "rajada_max_30_kmh": 38.52,
+      "vento_med_30_kmh": 25.44,
       "chovendo_15": 0.0,
       "fonte": "api",
       "motivo_fonte": null,
       "sem_estacao": {
-        "D": 0.7296276470502591,
-        "C": 0.7201589539774229,
-        "B": 0.3512249568085686,
-        "A": 0.11595555757458555,
-        "AI": 0.11595555757458555
+        "D": 0.8414852346511323,
+        "C": 0.835980037056501,
+        "B": 0.6751245155576421,
+        "A": 0.4223002671201047,
+        "AI": 0.4223002671201047
       }
     },
     "norma": {
-      "estrita": 3,
-      "branda": 3
+      "estrita": 4,
+      "branda": 4
     },
     "ganho_medido": 0.101,
     "sem_suavizar": {
       "prob_niveis": [
-        0.2573702482492395,
-        0.01613009822244571,
-        0.5889554874453315,
-        0.11906755319995471,
-        0.0184766128830286
+        0.37290568300763693,
+        0.05577199317283643,
+        0.4976144695940012,
+        0.06238173079337719,
+        0.011326123432148274
       ],
       "prob_por_categoria": {
-        "D": 0.7426297517507606,
-        "C": 0.7264996535283149,
-        "B": 0.1375441660829833,
-        "A": 0.0184766128830286,
-        "AI": 0.0184766128830286
+        "D": 0.6270943169923631,
+        "C": 0.5713223238195266,
+        "B": 0.07370785422552546,
+        "A": 0.011326123432148274,
+        "AI": 0.011326123432148274
       }
     },
     "suavizacao": {
       "janela_min": 45,
       "intervalos_utc": [
-        "2026-12-12T19:00:00+00:00",
-        "2026-12-12T18:45:00+00:00",
-        "2026-12-12T18:30:00+00:00"
+        "2026-12-12T20:00:00+00:00",
+        "2026-12-12T19:45:00+00:00",
+        "2026-12-12T19:30:00+00:00"
       ]
     },
     "chuva_cnp": {
       "estacao_mmh": 0.0,
       "radar": {
-        "tempo_utc": "2026-12-12T18:36:21+00:00",
-        "eco_frac_10km": 0.02702702702702703,
-        "eco_max_10km": 1.806584358215332
+        "tempo_utc": "2026-12-12T19:46:32+00:00",
+        "eco_frac_10km": 0.013513513513513514,
+        "eco_max_10km": 1.9090908765792847
       },
       "metar_sdco": {
         "hora_utc": "2026-12-12T19:00:00+00:00",
@@ -4677,18 +4677,18 @@
   },
   "estacao": {
     "status": "ok",
-    "ts_utc": "2026-12-12T19:00:25+00:00",
+    "ts_utc": "2026-12-12T20:00:25+00:00",
     "fonte": "estacao automatica do CNP. Dados: Klimadata",
-    "vento_kmh": 22.0,
-    "rajada_kmh": 33.1,
-    "direcao_graus": 272.0,
+    "vento_kmh": 24.5,
+    "rajada_kmh": 31.3,
+    "direcao_graus": 278.0,
     "direcao_txt": "O",
-    "temp_c": 28.2,
-    "orvalho_c": 20.5,
-    "umidade": 63.0,
+    "temp_c": 27.9,
+    "orvalho_c": 19.1,
+    "umidade": 59.0,
     "chuva_mmh": 0.0,
-    "base_estimada_m": 960,
-    "rajada_max_30_kmh": 34.9,
+    "base_estimada_m": 1100,
+    "rajada_max_30_kmh": 38.5,
     "choveu_30min": false
   }
 }
