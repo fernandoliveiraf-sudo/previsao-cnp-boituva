@@ -4439,13 +4439,13 @@
     "estacao_nome": "Sorocaba",
     "km_cnp": 17.9,
     "modelo": "satelite_metar",
-    "base_utc": "2026-12-17 09:00:00+00:00",
-    "metar_ultimo_utc": "2026-12-17 09:00:00+00:00",
+    "base_utc": "2026-12-17 10:00:00+00:00",
+    "metar_ultimo_utc": "2026-12-17 10:00:00+00:00",
     "previsoes": [
       {
         "h": 1,
-        "ts_alvo_utc": "2026-12-17 10:00:00+00:00",
-        "rajada_kmh": 16.1,
+        "ts_alvo_utc": "2026-12-17 11:00:00+00:00",
+        "rajada_kmh": 17.3,
         "faixa": {
           "acima_de": [],
           "dentro_de": [
@@ -4485,8 +4485,8 @@
       },
       {
         "h": 2,
-        "ts_alvo_utc": "2026-12-17 11:00:00+00:00",
-        "rajada_kmh": 13.3,
+        "ts_alvo_utc": "2026-12-17 12:00:00+00:00",
+        "rajada_kmh": 19.2,
         "faixa": {
           "acima_de": [],
           "dentro_de": [
@@ -4504,7 +4504,7 @@
           {
             "limite_kmh": 26,
             "categorias": "IA/A (matos) e B (rodovia)",
-            "alerta": false,
+            "alerta": true,
             "precisao": 0.42342931937172773,
             "sensibilidade": 0.8490813648293963
           },
@@ -4526,8 +4526,8 @@
       },
       {
         "h": 3,
-        "ts_alvo_utc": "2026-12-17 12:00:00+00:00",
-        "rajada_kmh": 18.7,
+        "ts_alvo_utc": "2026-12-17 13:00:00+00:00",
+        "rajada_kmh": 20.1,
         "faixa": {
           "acima_de": [],
           "dentro_de": [
@@ -4545,7 +4545,7 @@
           {
             "limite_kmh": 26,
             "categorias": "IA/A (matos) e B (rodovia)",
-            "alerta": false,
+            "alerta": true,
             "precisao": 0.46097738876732314,
             "sensibilidade": 0.8293963254593176
           },
@@ -4571,23 +4571,23 @@
   },
   "satelite": {
     "status": "fora_do_horario",
-    "ts_utc": "2026-12-17T09:00:00+00:00",
-    "fim_utc": "2026-12-17T09:15:00+00:00",
-    "gerado_utc": "2026-12-17T09:03:15+00:00"
+    "ts_utc": "2026-12-17T10:00:00+00:00",
+    "fim_utc": "2026-12-17T10:15:00+00:00",
+    "gerado_utc": "2026-12-17T10:00:20+00:00"
   },
   "estacao": {
     "status": "ok",
-    "ts_utc": "2026-12-17T09:00:13+00:00",
+    "ts_utc": "2026-12-17T10:00:12+00:00",
     "fonte": "estacao automatica do CNP. Dados: Klimadata",
-    "vento_kmh": 8.6,
-    "rajada_kmh": 11.2,
-    "direcao_graus": 197.0,
-    "direcao_txt": "SSO",
-    "temp_c": 20.4,
-    "orvalho_c": 20.1,
-    "umidade": 98.0,
+    "vento_kmh": 13.7,
+    "rajada_kmh": 14.8,
+    "direcao_graus": 173.0,
+    "direcao_txt": "S",
+    "temp_c": 20.6,
+    "orvalho_c": 19.8,
+    "umidade": 95.0,
     "chuva_mmh": 0.0,
-    "base_estimada_m": 40,
+    "base_estimada_m": 100,
     "rajada_max_30_kmh": 14.8,
     "choveu_30min": false
   }
