@@ -2,7 +2,7 @@
  "status": "ok",
  "ts_utc": "2026-12-21T20:00:00+00:00",
  "fim_utc": "2026-12-21T20:15:00+00:00",
- "gerado_utc": "2026-12-21T20:01:33+00:00",
+ "gerado_utc": "2026-12-21T20:09:55+00:00",
  "modelo": "goes_msg_metar",
  "prob_niveis": [
   0.16079997412348512,
@@ -92,7 +92,7 @@
  "chuva_cnp": {
   "estacao_mmh": 0.0,
   "radar": {
-   "tempo_utc": "2026-12-21T19:46:28+00:00",
+   "tempo_utc": "2026-12-21T19:56:22+00:00",
    "eco_frac_10km": 0.0,
    "eco_max_10km": 0.0
   },
