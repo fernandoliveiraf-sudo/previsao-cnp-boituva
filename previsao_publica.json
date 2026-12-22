@@ -4439,13 +4439,13 @@
     "estacao_nome": "Sorocaba",
     "km_cnp": 17.9,
     "modelo": "satelite_metar",
-    "base_utc": "2026-12-22 09:00:00+00:00",
-    "metar_ultimo_utc": "2026-12-22 09:00:00+00:00",
+    "base_utc": "2026-12-22 10:00:00+00:00",
+    "metar_ultimo_utc": "2026-12-22 10:00:00+00:00",
     "previsoes": [
       {
         "h": 1,
-        "ts_alvo_utc": "2026-12-22 10:00:00+00:00",
-        "rajada_kmh": 8.4,
+        "ts_alvo_utc": "2026-12-22 11:00:00+00:00",
+        "rajada_kmh": 10.5,
         "faixa": {
           "acima_de": [],
           "dentro_de": [
@@ -4485,8 +4485,8 @@
       },
       {
         "h": 2,
-        "ts_alvo_utc": "2026-12-22 11:00:00+00:00",
-        "rajada_kmh": 11.4,
+        "ts_alvo_utc": "2026-12-22 12:00:00+00:00",
+        "rajada_kmh": 15.5,
         "faixa": {
           "acima_de": [],
           "dentro_de": [
@@ -4526,8 +4526,8 @@
       },
       {
         "h": 3,
-        "ts_alvo_utc": "2026-12-22 12:00:00+00:00",
-        "rajada_kmh": 14.9,
+        "ts_alvo_utc": "2026-12-22 13:00:00+00:00",
+        "rajada_kmh": 15.7,
         "faixa": {
           "acima_de": [],
           "dentro_de": [
@@ -4571,24 +4571,24 @@
   },
   "satelite": {
     "status": "fora_do_horario",
-    "ts_utc": "2026-12-22T09:00:00+00:00",
-    "fim_utc": "2026-12-22T09:15:00+00:00",
-    "gerado_utc": "2026-12-22T09:04:15+00:00"
+    "ts_utc": "2026-12-22T10:00:00+00:00",
+    "fim_utc": "2026-12-22T10:15:00+00:00",
+    "gerado_utc": "2026-12-22T10:00:25+00:00"
   },
   "estacao": {
     "status": "ok",
-    "ts_utc": "2026-12-22T09:03:59+00:00",
+    "ts_utc": "2026-12-22T09:59:00+00:00",
     "fonte": "estacao automatica do CNP. Dados: Klimadata",
-    "vento_kmh": 4.0,
-    "rajada_kmh": 3.6,
-    "direcao_graus": 227.0,
-    "direcao_txt": "SO",
-    "temp_c": 23.1,
-    "orvalho_c": 21.7,
-    "umidade": 92.0,
+    "vento_kmh": 11.9,
+    "rajada_kmh": 13.0,
+    "direcao_graus": 88.0,
+    "direcao_txt": "L",
+    "temp_c": 26.2,
+    "orvalho_c": 22.1,
+    "umidade": 78.0,
     "chuva_mmh": 0.0,
-    "base_estimada_m": 180,
-    "rajada_max_30_kmh": 9.4,
+    "base_estimada_m": 510,
+    "rajada_max_30_kmh": 14.8,
     "choveu_30min": false
   }
 }
