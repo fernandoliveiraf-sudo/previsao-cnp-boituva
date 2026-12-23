@@ -4439,13 +4439,13 @@
     "estacao_nome": "Sorocaba",
     "km_cnp": 17.9,
     "modelo": "satelite_metar",
-    "base_utc": "2026-12-23 09:00:00+00:00",
-    "metar_ultimo_utc": "2026-12-23 09:00:00+00:00",
+    "base_utc": "2026-12-23 10:00:00+00:00",
+    "metar_ultimo_utc": "2026-12-23 10:00:00+00:00",
     "previsoes": [
       {
         "h": 1,
-        "ts_alvo_utc": "2026-12-23 10:00:00+00:00",
-        "rajada_kmh": 8.3,
+        "ts_alvo_utc": "2026-12-23 11:00:00+00:00",
+        "rajada_kmh": 11.1,
         "faixa": {
           "acima_de": [],
           "dentro_de": [
@@ -4485,8 +4485,8 @@
       },
       {
         "h": 2,
-        "ts_alvo_utc": "2026-12-23 11:00:00+00:00",
-        "rajada_kmh": 10.2,
+        "ts_alvo_utc": "2026-12-23 12:00:00+00:00",
+        "rajada_kmh": 13.7,
         "faixa": {
           "acima_de": [],
           "dentro_de": [
@@ -4526,8 +4526,8 @@
       },
       {
         "h": 3,
-        "ts_alvo_utc": "2026-12-23 12:00:00+00:00",
-        "rajada_kmh": 14.6,
+        "ts_alvo_utc": "2026-12-23 13:00:00+00:00",
+        "rajada_kmh": 17.0,
         "faixa": {
           "acima_de": [],
           "dentro_de": [
@@ -4571,23 +4571,23 @@
   },
   "satelite": {
     "status": "fora_do_horario",
-    "ts_utc": "2026-12-23T09:00:00+00:00",
-    "fim_utc": "2026-12-23T09:15:00+00:00",
-    "gerado_utc": "2026-12-23T09:03:19+00:00"
+    "ts_utc": "2026-12-23T10:00:00+00:00",
+    "fim_utc": "2026-12-23T10:15:00+00:00",
+    "gerado_utc": "2026-12-23T10:00:18+00:00"
   },
   "estacao": {
     "status": "ok",
-    "ts_utc": "2026-12-23T08:58:49+00:00",
+    "ts_utc": "2026-12-23T09:58:47+00:00",
     "fonte": "estacao automatica do CNP. Dados: Klimadata",
     "vento_kmh": 3.6,
     "rajada_kmh": 3.6,
-    "direcao_graus": 84.0,
-    "direcao_txt": "L",
-    "temp_c": 22.8,
-    "orvalho_c": 20.7,
-    "umidade": 88.0,
+    "direcao_graus": 175.0,
+    "direcao_txt": "S",
+    "temp_c": 24.7,
+    "orvalho_c": 21.8,
+    "umidade": 84.0,
     "chuva_mmh": 0.0,
-    "base_estimada_m": 260,
+    "base_estimada_m": 360,
     "rajada_max_30_kmh": 3.6,
     "choveu_30min": false
   }
